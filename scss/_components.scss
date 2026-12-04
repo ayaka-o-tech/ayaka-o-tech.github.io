@@ -30,7 +30,7 @@
   }
   &__logo {
     font-family: $font-display;
-    font-weight: 600;
+    font-weight: $weight-display;
     font-size: 1.875rem;
     letter-spacing: -0.03em;
     line-height: 1;
@@ -40,12 +40,11 @@
     @include label(500);
     color: var(--muted);
     line-height: 1.7;
-    margin: 12px 0 0;
+    margin: 24px 0 0;
   }
-  &__role-line { display: block; }
   &__nav {
     display: grid;
-    margin-top: 48px;
+    margin-top: 24px;
     border-top: 1px solid var(--line-strong);
   }
   &__link {
@@ -87,7 +86,7 @@
   }
   &__logo {
     font-family: $font-display;
-    font-weight: 600;
+    font-weight: $weight-display;
     font-size: 1.25rem;
     letter-spacing: -0.02em;
     text-decoration: none;
@@ -164,10 +163,11 @@
 // ---- Section ----
 // Section title (h2), also used outside .section-head
 .section-title {
-  font-weight: 700;
-  font-size: clamp(2rem, 4.4vw, 3.125rem);
+  font-family: $font-display;
+  font-weight: $weight-display;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 // Numbered label above a section title, with a short rule after it
 .section-tag {
@@ -201,10 +201,10 @@
   padding-bottom: $section-space;
   border-bottom: 1px solid var(--line-strong);
   @media (max-width: $bp-sm) { padding-bottom: $section-space-sm; }
-  // Document-style header row: name, role, languages
+  // Document-style header row: role and languages (the name is already in the logo)
   &__meta {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     margin: 0;
     border-bottom: 1px solid var(--line-strong);
   }
@@ -221,7 +221,8 @@
     @media (max-width: $bp-sm) { padding-top: 40px; }
   }
   &__title {
-    font-weight: 600;
+    font-family: $font-display;
+    font-weight: $weight-display;
     font-size: clamp(3.5rem, 11vw, 9.5rem);
     line-height: 0.98;
     letter-spacing: -0.015em;
@@ -229,7 +230,7 @@
   }
   &__title-line {
     display: block;
-    &--checked { font-style: italic; color: var(--brown); }
+    &--checked { font-style: italic; color: var(--subtle); }
     &--published { font-style: italic; color: var(--accent); }
   }
   &__lead {
@@ -275,8 +276,7 @@
   }
   &__value {
     display: block;
-    font-family: $font-display;
-    font-weight: 700;
+    font-weight: $weight-heading;
     font-size: $fs-heading-sm;
     line-height: 1.15;
   }
@@ -365,10 +365,15 @@
   border-radius: $radius;
   overflow: hidden;
   @media (min-width: $bp-lg) { grid-template-columns: 1.1fr 0.9fr; }
+  // <picture>: desktop or phone screenshots
+  &__media {
+    display: block;
+    border-bottom: 1px solid var(--line-strong);
+    @media (min-width: $bp-lg) { border-bottom: 0; border-right: 1px solid var(--line-strong); }
+  }
   &__image {
     width: 100%;
-    border-bottom: 1px solid var(--line-strong);
-    @media (min-width: $bp-lg) { height: 100%; object-fit: cover; border-bottom: 0; border-right: 1px solid var(--line-strong); }
+    @media (min-width: $bp-lg) { height: 100%; object-fit: cover; }
   }
   &__body {
     display: flex;
@@ -377,9 +382,9 @@
     @media (min-width: $bp-sm) { padding: 32px 36px; }
   }
   &__label { @include label; color: var(--accent); margin-bottom: 10px; }
+  // Set in the body font: the display font has a decorative ampersand that is hard to read
   &__title {
-    font-weight: 700;
-    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    font-size: clamp(2.2rem, 3.6vw, 2.8rem);
     line-height: 1.12;
     letter-spacing: -0.02em;
     margin-bottom: 12px;
@@ -400,7 +405,7 @@
   @media (min-width: $bp-md) { grid-template-columns: 0.9fr 1.1fr; gap: 8px $column-gap; padding: 30px 10px; }
   &:last-child { padding-bottom: 0; } // the section padding alone sets the space after the last row
   &__kicker { @include label; display: block; color: var(--muted); margin-bottom: 9px; }
-  &__title { font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.875rem); line-height: 1.15; letter-spacing: -0.02em; }
+  &__title { font-size: clamp(1.4rem, 3vw, 1.875rem); line-height: 1.15; letter-spacing: -0.02em; }
   &__text { color: var(--muted); line-height: 1.65; margin-bottom: 12px; }
 }
 
@@ -411,7 +416,8 @@
   padding: $section-space 0 90px; // same space under the line above as .section
   @media (max-width: $bp-sm) { padding: $section-space-sm 0 66px; }
   &__title {
-    font-weight: 600;
+    font-family: $font-display;
+    font-weight: $weight-display;
     font-size: clamp(3.5rem, 10vw, 7.75rem);
     line-height: 0.98;
     letter-spacing: -0.015em;
@@ -424,8 +430,7 @@
     margin-bottom: 30px;
     padding-bottom: 4px;
     border-bottom: 3px solid var(--accent);
-    font-family: $font-display;
-    font-weight: 700;
+    font-weight: $weight-heading;
     font-size: clamp(1.3rem, 3.6vw, 2.125rem);
     letter-spacing: -0.015em;
     text-decoration: none;

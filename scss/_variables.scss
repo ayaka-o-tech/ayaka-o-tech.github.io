@@ -1,33 +1,35 @@
 // ---- Colors ----
 // Each map becomes CSS custom properties in _base.scss (light by default, dark on request).
-// Keys are quoted so names such as "brown" are not read as colors.
+// Keys are quoted so names that are also CSS color names are not read as colors.
 $light: (
-  "bg": #f7f1ea,
-  "panel": #fffcf8,
-  "ink": #211712,
-  "muted": #7d675a,
-  "line": #e2d1c1,
-  "line-strong": #2a1c15,
-  "accent": #9e1b32,
-  "accent-soft": rgba(158, 27, 50, 0.08),
-  "accent-contrast": #fff8f1,
-  "brown": #8a5a3b,
+  "bg": #fcfbfc,
+  "panel": #f6f2f5,
+  "ink": #1b1418,
+  "muted": #665a62,
+  "line": #ece4ea,
+  "line-strong": #1b1418,
+  "accent": #8a2a5e,
+  "accent-soft": rgba(138, 42, 94, 0.08),
+  "accent-contrast": #ffffff,
+  "subtle": #a08b97, // second line of the hero title (large text only)
 );
 $dark: (
-  "bg": #171009,
-  "panel": #201711,
-  "ink": #f7ede2,
-  "muted": #bda493,
-  "line": #3d2b20,
-  "line-strong": #f7ede2,
-  "accent": #e88a97,
-  "accent-soft": rgba(232, 138, 151, 0.12),
-  "accent-contrast": #241211,
-  "brown": #d3a37e,
+  "bg": #141013,
+  "panel": #1d171b,
+  "ink": #f4eef2,
+  "muted": #b3a6ae,
+  "line": #33292f,
+  "line-strong": #f4eef2,
+  "accent": #e08bb8,
+  "accent-soft": rgba(224, 139, 184, 0.14),
+  "accent-contrast": #141013,
+  "subtle": #8d7c86,
 );
 
 // ---- Fonts ----
-$font-display: "Lora", Georgia, serif;
+$font-display: "Playfair Display", Georgia, serif; // large titles and the logo only
+$weight-display: 500;
+$weight-heading: 700; // smaller headings, set in the body font
 $font-body: "Archivo", system-ui, -apple-system, sans-serif;
 $font-mono: "IBM Plex Mono", ui-monospace, monospace;
 

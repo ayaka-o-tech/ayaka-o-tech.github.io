@@ -38,8 +38,10 @@ body {
   @media (min-width: $bp-rail) { padding-left: $rail-width; }
 }
 
+// Headings default to the body font; large titles switch to $font-display in their own classes
 h1, h2, h3 {
-  font-family: $font-display;
+  font-family: $font-body;
+  font-weight: $weight-heading;
   margin: 0;
 }
 

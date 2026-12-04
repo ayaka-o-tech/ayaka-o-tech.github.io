@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
 </head>
@@ -22,7 +22,7 @@
   <!-- Left rail: wide screens -->
   <aside class="rail" aria-label="Site index">
     <a class="rail__logo" href="#top">Ayaka O<span class="accent">.</span></a>
-    <p class="rail__role"><span class="rail__role-line">Web engineer</span> <span class="rail__role-line">Build · Update · Check</span></p>
+    <p class="rail__role">Build · Update · Check</p>
     <nav class="rail__nav" aria-label="Main">
       <a class="rail__link" href="#about" data-nav="about">About <span class="rail__num">01</span></a>
       <a class="rail__link" href="#services" data-nav="services">What I do <span class="rail__num">02</span></a>
@@ -51,7 +51,6 @@
     <section class="hero" aria-labelledby="hero-h">
       <div class="container">
         <dl class="hero__meta">
-          <div class="hero__meta-item"><dt class="hero__meta-term">Name</dt><dd class="hero__meta-value">Ayaka O.</dd></div>
           <div class="hero__meta-item"><dt class="hero__meta-term">Role</dt><dd class="hero__meta-value">Web engineer</dd></div>
           <div class="hero__meta-item"><dt class="hero__meta-term">Languages</dt><dd class="hero__meta-value">English, Japanese</dd></div>
         </dl>
@@ -215,7 +214,11 @@
         </div>
 
         <article class="project" aria-labelledby="project-cedar-h">
-          <img class="project__image" src="assets/cedar-paw-overview.webp" alt="Screenshots of the Cedar &amp; Paw sample: the English landing page with a golden retriever, and the Japanese version with a corgi and a small dog" width="1200" height="1070" loading="lazy">
+          <!-- Desktop screenshots from 560px ($bp-sm), phone screenshots below -->
+          <picture class="project__media">
+            <source media="(min-width: 560px)" srcset="assets/cedar-paw-overview.webp" width="1200" height="1070">
+            <img class="project__image" src="assets/cedar-paw-phone.webp" alt="Screenshots of the Cedar &amp; Paw sample: the English landing page with a golden retriever, and the Japanese version with a corgi and a small dog" width="1200" height="800" loading="lazy">
+          </picture>
           <div class="project__body">
             <p class="project__label">Sample project · Fictional brand</p>
             <h3 class="project__title" id="project-cedar-h">Cedar &amp; Paw</h3>
