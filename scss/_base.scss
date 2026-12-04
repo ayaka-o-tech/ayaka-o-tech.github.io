@@ -1,0 +1,70 @@
+@use "variables" as *;
+
+// ---- Color tokens ----
+:root {
+  color-scheme: light dark;
+  @each $name, $value in $light { --#{$name}: #{$value}; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    @each $name, $value in $dark { --#{$name}: #{$value}; }
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+// Respect the OS "reduce motion" setting for all transitions and animations
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: $font-body;
+  font-size: $fs-base;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  // Room for the fixed left rail on wide screens
+  @media (min-width: $bp-rail) { padding-left: $rail-width; }
+}
+
+h1, h2, h3 {
+  font-family: $font-display;
+  margin: 0;
+}
+
+p { margin: 0 0 1em; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+// Anchored sections stop below the sticky top bar on small screens
+[id] { scroll-margin-top: 72px; }
+@media (min-width: $bp-rail) { [id] { scroll-margin-top: 24px; } }
+
+.container {
+  width: 100%;
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 $gutter;
+  @media (max-width: $bp-sm) { padding: 0 18px; }
+}
+
+.accent { color: var(--accent); }

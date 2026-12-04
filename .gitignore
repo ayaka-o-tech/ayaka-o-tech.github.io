@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Local notes for Claude Code (not published)
+CLAUDE.md
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

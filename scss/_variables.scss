@@ -1,0 +1,58 @@
+// ---- Colors ----
+// Each map becomes CSS custom properties in _base.scss (light by default, dark on request).
+// Keys are quoted so names such as "brown" are not read as colors.
+$light: (
+  "bg": #f7f1ea,
+  "panel": #fffcf8,
+  "ink": #211712,
+  "muted": #7d675a,
+  "line": #e2d1c1,
+  "line-strong": #2a1c15,
+  "accent": #9e1b32,
+  "accent-soft": rgba(158, 27, 50, 0.08),
+  "accent-contrast": #fff8f1,
+  "brown": #8a5a3b,
+);
+$dark: (
+  "bg": #171009,
+  "panel": #201711,
+  "ink": #f7ede2,
+  "muted": #bda493,
+  "line": #3d2b20,
+  "line-strong": #f7ede2,
+  "accent": #e88a97,
+  "accent-soft": rgba(232, 138, 151, 0.12),
+  "accent-contrast": #241211,
+  "brown": #d3a37e,
+);
+
+// ---- Fonts ----
+$font-display: "Lora", Georgia, serif;
+$font-body: "Archivo", system-ui, -apple-system, sans-serif;
+$font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+// ---- Type scale (large display sizes use clamp() where they are used) ----
+$fs-label: 0.75rem; // small mono labels (12px, the smallest size on the page)
+$fs-sm: 0.875rem; // tags, tables, footer
+$fs-md: 0.9375rem; // secondary text
+$fs-base: 1rem;
+$fs-lg: 1.125rem; // lead text
+$fs-heading-sm: 1.3rem; // log entry titles, figures in the numbers strip
+$fs-heading-md: 1.5rem; // sub-headings under the case study
+
+// ---- Layout ----
+$container-width: 1180px;
+$rail-width: 248px;
+$bp-sm: 560px; // phones
+$bp-md: 760px; // rows with a title column, four-column details
+$bp-lg: 880px; // two-column layouts
+$bp-rail: 1100px; // the left rail appears from this width
+$stats-wide: 900px; // width of the numbers strip itself (not the screen) at which it shows four columns
+$gutter: 24px;
+$section-space: 60px; // space above and below the content of each section
+$section-space-sm: 44px; // the same on phones
+$column-gap: 24px; // space between a row title and its content (experience, what I do)
+
+// ---- Shapes ----
+$radius: 16px; // panels
+$radius-pill: 999px; // buttons, tags

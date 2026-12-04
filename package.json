@@ -1,0 +1,13 @@
+{
+  "name": "ayaka-o-tech-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-page portfolio of Ayaka O., with a case study of production work.",
+  "scripts": {
+    "build": "sass scss/main.scss css/main.css --style=compressed --no-source-map",
+    "watch": "sass scss/main.scss css/main.css --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}
