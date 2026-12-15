@@ -22,6 +22,3 @@ npm run watch     # rebuild on save
 
 ## Image
 `assets/cedar-paw-overview.webp` is a screenshot of the Cedar & Paw sample. Its photos are from Unsplash; see the credits in the [cedar-paw README](https://github.com/ayaka-o-tech/cedar-paw#photo-credits).
-
-## Contact
-Email ayaka.o.official@gmail.com or see https://www.linkedin.com/in/ayaka-o-tech/.
