@@ -34,6 +34,7 @@ body {
   font-size: $fs-base;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  &:lang(ja) { line-height: 1.8; }
   // Room for the fixed left rail on wide screens
   @media (min-width: $bp-rail) { padding-left: $rail-width; }
 }
@@ -43,6 +44,8 @@ h1, h2, h3 {
   font-family: $font-body;
   font-weight: $weight-heading;
   margin: 0;
+  // Japanese has no spaces: break only at punctuation and <wbr>, not mid-word
+  &:lang(ja) { word-break: keep-all; overflow-wrap: anywhere; }
 }
 
 p { margin: 0 0 1em; }

@@ -1,9 +1,10 @@
 # Ayaka O.: portfolio
 
-Web engineer. This repository is my one-page portfolio site.
+Web engineer. This repository is my one-page portfolio site, in English and Japanese.
 
 ## Live site
 - Portfolio: https://ayaka-o-tech.github.io/
+- Japanese version: https://ayaka-o-tech.github.io/ja/
 - Experience: https://ayaka-o-tech.github.io/#experience
 - Sample project (Cedar & Paw): https://ayaka-o-tech.github.io/cedar-paw/ (separate repository: [cedar-paw](https://github.com/ayaka-o-tech/cedar-paw))
 

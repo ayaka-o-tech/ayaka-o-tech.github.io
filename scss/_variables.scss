@@ -27,11 +27,15 @@ $dark: (
 );
 
 // ---- Fonts ----
-$font-display: "Playfair Display", Georgia, serif; // large titles and the logo only
+// Japanese text uses fonts already on the device; no Japanese web font is loaded.
+// They come after the Latin fallbacks, so English text never picks them up.
+$ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP";
+$ja-sans: "Hiragino Sans", "Noto Sans JP", Meiryo;
+$font-display: "Playfair Display", Georgia, $ja-serif, serif; // large titles and the logo only
 $weight-display: 500;
 $weight-heading: 700; // smaller headings, set in the body font
-$font-body: "Archivo", system-ui, -apple-system, sans-serif;
-$font-mono: "IBM Plex Mono", ui-monospace, monospace;
+$font-body: "Archivo", "Helvetica Neue", Arial, $ja-sans, sans-serif;
+$font-mono: "IBM Plex Mono", Menlo, Consolas, $ja-sans, monospace;
 
 // ---- Type scale (large display sizes use clamp() where they are used) ----
 $fs-label: 0.75rem; // small mono labels (12px, the smallest size on the page)
