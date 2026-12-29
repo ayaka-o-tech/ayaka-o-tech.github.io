@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website QA Report Sample | Ayaka O.</title>
+  <meta name="description" content="A sample manual QA report from testing Cedar &amp; Paw, a fictional brand demo site.">
+  <link rel="canonical" href="https://ayaka-o-tech.github.io/qa-report/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ayaka-o-tech.github.io/qa-report/">
+  <meta property="og:title" content="Website QA Report Sample | Ayaka O.">
+  <meta property="og:description" content="A sample manual QA report from testing Cedar &amp; Paw, a fictional brand demo site.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="report-page">
+  <header class="report-header">
+    <div class="container report-header__inner">
+      <a class="report-header__logo" href="../index.html">Ayaka O<span class="accent">.</span></a>
+      <span class="report-header__label">Manual QA testing</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container report-intro">
+        <div>
+          <h1 class="report-intro__title">Website QA report sample</h1>
+          <p class="report-intro__lead">This is a sample report from testing Cedar &amp; Paw, a fictional brand demo site I built for my portfolio. It is not a client report.</p>
+        </div>
+        <div class="report-intro__result">
+          <p class="report-intro__numbers"><span class="accent">19</span> items checked / <span class="accent">5</span> issues found / <span class="accent">5</span> fixed and retested</p>
+          <p class="report-intro__note">I fixed all five issues on the demo site, retested them, and they all passed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="report-h">
+      <div class="container">
+        <div class="report-file">
+          <div class="report-file__cover">
+            <img class="report-file__image" src="media/report-cover.webp" alt="First page of the manual QA testing report sample for Cedar &amp; Paw" width="800" height="1132">
+          </div>
+          <div class="report-file__body">
+            <p class="section-tag">The full report</p>
+            <h2 class="section-title" id="report-h">What I checked, and what I found</h2>
+            <p class="report-file__text">I tested the English and Japanese pages on an iPhone SE and a laptop. Each issue has a severity level, steps to reproduce it, the expected and actual results, and screenshots. A check list at the end shows what passed, what failed, and what I did not check.</p>
+            <div class="actions">
+              <a class="btn btn--solid" href="qa-report-sample.pdf" target="_blank" rel="noopener">View PDF (English)</a>
+              <a class="btn btn--line" href="qa-report-sample-ja.pdf" target="_blank" rel="noopener">View PDF (Japanese)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="examples-h">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-tag">Two examples</p>
+            <h2 class="section-title" id="examples-h">Before and after</h2>
+          </div>
+          <p class="section-head__note">These are two of the five issues in the report. The screenshots are the ones I took while testing and retesting the demo site.</p>
+        </div>
+
+        <article class="issue">
+          <p class="issue__tag">QA-03 · Medium</p>
+          <h3 class="issue__title">Only the subscription price was shown first</h3>
+          <p class="issue__text">When the buy box first opened, only the subscription price was visible. A visitor had to switch plans to see the one-time price, so the two plans could not be compared. Both prices are now shown from the start, with the selected plan clearly marked. The red boxes mark the added prices.</p>
+          <div class="issue__pair">
+            <figure class="issue__shot">
+              <figcaption class="issue__caption"><strong class="issue__state">Before</strong> iPhone SE. Subscription $21.60 only.</figcaption>
+              <img class="issue__image issue__image--phone" src="media/buy-en.jpg" alt="English buy box before the fix, showing only the subscription price of 21.60 dollars" width="700" height="900" loading="lazy">
+            </figure>
+            <figure class="issue__shot">
+              <figcaption class="issue__caption"><strong class="issue__state">After</strong> iPhone SE. Both plan prices are shown.</figcaption>
+              <img class="issue__image issue__image--phone" src="media/after-prices-en.jpg" alt="English buy box after the fix, showing both plan prices with the subscription plan selected" width="700" height="900" loading="lazy">
+            </figure>
+          </div>
+        </article>
+
+        <article class="issue">
+          <p class="issue__tag">QA-05 · Low</p>
+          <h3 class="issue__title">The buy box left half the laptop width empty</h3>
+          <p class="issue__text">On a laptop, the buy box sat on the left and the right half of the section was empty. The box is now wider and centered, so the product image and plan options sit side by side.</p>
+          <div class="issue__pair">
+            <figure class="issue__shot">
+              <figcaption class="issue__caption"><strong class="issue__state">Before</strong> The buy box is on the left.</figcaption>
+              <img class="issue__image issue__image--laptop" src="media/laptop-en.jpg" alt="English buy box on a laptop before the fix, using only the left side of the page" width="1900" height="910" loading="lazy">
+            </figure>
+            <figure class="issue__shot">
+              <figcaption class="issue__caption"><strong class="issue__state">After</strong> The buy box is wider and centered.</figcaption>
+              <img class="issue__image issue__image--laptop" src="media/after-laptop-en.jpg" alt="English buy box on a laptop after the fix, wider and centered" width="1600" height="761" loading="lazy">
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="unchecked-h">
+      <div class="container unchecked">
+        <h2 class="section-title" id="unchecked-h">What I did not check</h2>
+        <ul class="unchecked__list">
+          <li class="unchecked__item">Full keyboard and screen reader use. I only did a basic Tab check.</li>
+          <li class="unchecked__item">Checkout, payment, accounts, and form submission. Cedar &amp; Paw is a demo site, so I did not make a purchase or submit a form.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__text">Please contact me through the site where you found this page.</p>
+      <a class="site-footer__link" href="../index.html">Back to portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>

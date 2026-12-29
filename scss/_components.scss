@@ -11,6 +11,23 @@
   &:lang(ja) { letter-spacing: 0.04em; word-spacing: normal; text-transform: none; }
 }
 
+// Row and logo of the bar at the top of a page (.topbar, .report-header)
+@mixin bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+}
+@mixin bar-logo {
+  font-family: $font-display;
+  font-weight: $weight-display;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 // =========================================================
 // Navigation
 // =========================================================
@@ -97,21 +114,8 @@
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line-strong);
   @media (min-width: $bp-rail) { display: none; }
-  &__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    min-height: 58px;
-  }
-  &__logo {
-    font-family: $font-display;
-    font-weight: $weight-display;
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    white-space: nowrap;
-  }
+  &__inner { @include bar-row; }
+  &__logo { @include bar-logo; }
   &__lang { margin-left: auto; }
   &__nav { display: flex; align-items: center; gap: 2px; }
   &__link {
@@ -209,6 +213,7 @@
   padding: $section-space 0;
   border-bottom: 1px solid var(--line-strong);
   @media (max-width: $bp-sm) { padding: $section-space-sm 0; }
+  &:last-child { border-bottom: 0; } // the footer has its own line
 }
 .section-head {
   display: flex;
@@ -478,4 +483,96 @@
   }
   &__text { margin: 0; }
   &__link { text-underline-offset: 3px; &:hover { color: var(--accent); } }
+}
+
+// =========================================================
+// QA report page (qa-report/index.html)
+// =========================================================
+// This page has no left rail, so the space for it is removed
+.report-page { padding-left: 0; }
+
+.report-header {
+  border-bottom: 1px solid var(--line-strong);
+  &__inner { @include bar-row; }
+  &__logo { @include bar-logo; }
+  &__label { @include label(500); color: var(--muted); }
+}
+
+.report-intro {
+  display: grid;
+  gap: 32px;
+  @media (min-width: $bp-lg) { grid-template-columns: 1.4fr 0.6fr; gap: 56px; align-items: end; }
+  &__title {
+    font-family: $font-display;
+    font-weight: $weight-display;
+    color: var(--accent); // sets the page title apart from the section titles
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 26px;
+  }
+  &__lead { font-size: $fs-lg; line-height: 1.65; max-width: 34em; margin: 0; }
+  &__result { padding-top: 18px; border-top: 1px solid var(--line-strong); }
+  &__numbers { font-weight: $weight-heading; font-size: $fs-heading-sm; line-height: 1.4; margin-bottom: 10px; }
+  &__note { color: var(--muted); margin: 0; }
+}
+
+// Panel: first page of the PDF and the links to both versions
+.report-file {
+  display: grid;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: $radius;
+  overflow: hidden;
+  @media (min-width: $bp-lg) { grid-template-columns: 0.8fr 1.2fr; }
+  &__cover {
+    padding: 24px;
+    border-bottom: 1px solid var(--line-strong);
+    @media (min-width: $bp-lg) { border-bottom: 0; border-right: 1px solid var(--line-strong); }
+  }
+  &__image { width: 100%; max-width: 400px; margin: 0 auto; border: 1px solid var(--line); }
+  &__body {
+    align-self: center;
+    padding: 24px;
+    @media (min-width: $bp-sm) { padding: 32px 36px; }
+  }
+  &__text { color: var(--muted); line-height: 1.65; margin: 16px 0 24px; }
+}
+
+// Before and after screenshots of one issue
+.issue {
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
+  & + & { margin-top: 56px; }
+  &__tag { @include label; color: var(--accent); margin-bottom: 8px; }
+  &__title { font-size: $fs-heading-md; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 12px; }
+  &__text { color: var(--muted); line-height: 1.65; max-width: 44em; margin-bottom: 24px; }
+  &__pair {
+    display: grid;
+    gap: $column-gap;
+    @media (min-width: $bp-md) { grid-template-columns: 1fr 1fr; }
+  }
+  &__shot {
+    margin: 0;
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: $radius;
+  }
+  &__caption { margin-bottom: 14px; color: var(--muted); font-size: $fs-sm; }
+  &__state { @include label; display: block; color: var(--ink); }
+  &__image {
+    border: 1px solid var(--line);
+    &--phone { width: 100%; max-width: 340px; margin: 0 auto; }
+    // The two laptop screenshots differ slightly in shape; this gives them the same height
+    &--laptop { width: 100%; aspect-ratio: 1600 / 761; object-fit: cover; object-position: top; }
+  }
+}
+
+.unchecked {
+  display: grid;
+  gap: 20px;
+  @media (min-width: $bp-lg) { grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
+  &__list { margin: 0; padding-left: 1.2em; }
+  &__item + &__item { margin-top: 10px; }
 }
